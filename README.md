@@ -93,6 +93,7 @@ Tool names are exposed with the default `pyautogui_` prefix (configurable with `
 | Tool | Inputs (common) | Output |
 | --- | --- | --- |
 | `pyautogui_screenshot` | `imageFilename` (optional), `region` (optional `[left, top, width, height]`) | MCP image content (PNG bytes) |
+| `pyautogui_screenshot_encoded` | `format` (`png`/`jpeg`), `quality` (1-95, JPEG only), `region` | MCP image content (PNG/JPEG bytes) |
 | `pyautogui_position` | none | cursor coordinates `{ "x": int, "y": int }` |
 | `pyautogui_click` | `x`, `y`, `clicks`, `button`, `interval`, `duration` | `null` (mouse click performed) |
 | `pyautogui_doubleClick` | `x`, `y`, `button`, `interval`, `duration` | `null` (double-click performed) |

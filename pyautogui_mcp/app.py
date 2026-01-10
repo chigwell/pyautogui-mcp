@@ -191,6 +191,31 @@ def _encode_png_bytes(pil_image: Any) -> bytes:
     return buf.getvalue()
 
 
+def _encode_image_bytes(pil_image: Any, image_format: str, quality: int | None) -> bytes:
+    from io import BytesIO
+
+    image_format = image_format.lower()
+    if image_format == "jpg":
+        image_format = "jpeg"
+
+    if image_format not in ("png", "jpeg"):
+        raise ValueError("format must be 'png' or 'jpeg'")
+
+    buf = BytesIO()
+    save_kwargs: dict[str, Any] = {}
+    if image_format == "jpeg":
+        if quality is not None:
+            if not 1 <= int(quality) <= 95:
+                raise ValueError("quality must be between 1 and 95")
+            save_kwargs["quality"] = int(quality)
+        if getattr(pil_image, "mode", None) not in ("RGB", "L"):
+            pil_image = pil_image.convert("RGB")
+        pil_image.save(buf, format="JPEG", **save_kwargs)
+    else:
+        pil_image.save(buf, format="PNG")
+    return buf.getvalue()
+
+
 def _normalise(obj: Any) -> Any:
     if obj is None:
         return None
@@ -376,6 +401,27 @@ def pyautogui_diagnose() -> dict[str, Any]:
         "platform": sys.platform,
         "deps": {name: _import_status(name) for name in deps},
     }
+
+
+@mcp.tool(
+    name="pyautogui_screenshot_encoded",
+    description="Capture a screenshot and return encoded image bytes.",
+    annotations={"readOnlyHint": True},
+)
+def pyautogui_screenshot_encoded(
+    format: str = "png",
+    quality: int | None = None,
+    region: list[int] | None = None,
+) -> MCPImage:
+    format_normalized = format.lower()
+    if format_normalized == "jpg":
+        format_normalized = "jpeg"
+    screenshot = pyautogui.screenshot(region=tuple(region) if region else None)
+    data = _encode_image_bytes(screenshot, format_normalized, quality)
+    return MCPImage(data=data, format=format_normalized)
+
+
+REGISTERED_TOOLS["pyautogui_screenshot_encoded"] = "Capture a screenshot and return encoded bytes."
 
 
 def _parse_args() -> argparse.Namespace:
