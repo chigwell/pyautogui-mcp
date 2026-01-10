@@ -1081,7 +1081,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/65/ff/cdae0a8c2118a0de7
 
 [[package]]
 name = "pyautogui-mcp"
-version = "2026.1.101330"
+version = "2026.1.101837"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },

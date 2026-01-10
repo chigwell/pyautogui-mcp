@@ -1,6 +1,6 @@
 [project]
 name = "pyautogui-mcp"
-version = "2026.1.101808"
+version = "2026.1.101837"
 description = "Expose PyAutoGUI through MCP."
 readme = "README.md"
 requires-python = ">=3.10"
