@@ -85,3 +85,28 @@ from pyautogui_mcp import pyautogui_diagnose, pyautogui_tools
 - PyAutoGUI requires a real GUI session; headless environments will fail.
 - Safety: moving the mouse to a corner triggers the PyAutoGUI failsafe.
 - Optional pause between actions via `PYAUTOGUI_PAUSE=0.1`.
+
+## Tool examples
+
+Tool names are exposed with the default `pyautogui_` prefix (configurable with `--prefix`).
+
+| Tool | Inputs (common) | Output |
+| --- | --- | --- |
+| `pyautogui_screenshot` | `imageFilename` (optional), `region` (optional `[left, top, width, height]`) | MCP image content (PNG bytes) |
+| `pyautogui_position` | none | cursor coordinates `{ "x": int, "y": int }` |
+| `pyautogui_click` | `x`, `y`, `clicks`, `button`, `interval`, `duration` | `null` (mouse click performed) |
+| `pyautogui_doubleClick` | `x`, `y`, `button`, `interval`, `duration` | `null` (double-click performed) |
+| `pyautogui_rightClick` | `x`, `y`, `interval`, `duration` | `null` (right-click performed) |
+| `pyautogui_moveTo` | `x`, `y`, `duration` | `null` (mouse moved) |
+| `pyautogui_moveRel` | `xOffset`, `yOffset`, `duration` | `null` (mouse moved relative) |
+| `pyautogui_dragTo` | `x`, `y`, `duration`, `button` | `null` (drag performed) |
+| `pyautogui_dragRel` | `xOffset`, `yOffset`, `duration`, `button` | `null` (drag performed) |
+| `pyautogui_write` | `message`, `interval` | `null` (text typed) |
+| `pyautogui_typewrite` | `message`, `interval` | `null` (text typed) |
+| `pyautogui_press` | `keys`, `presses`, `interval` | `null` (key press performed) |
+| `pyautogui_hotkey` | `keys`, `interval` | `null` (hotkey chord performed) |
+| `pyautogui_scroll` | `clicks`, `x`, `y` | `null` (scroll performed) |
+| `pyautogui_tools` | none | tool list `{ note, tools:[{name, description}] }` |
+| `pyautogui_diagnose` | none | `{ python, platform, deps }` diagnostic info |
+
+Use `pyautogui_tools` to list the exact tool set for your environment and PyAutoGUI version.
